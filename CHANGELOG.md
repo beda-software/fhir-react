@@ -1,3 +1,7 @@
+## 1.12.0
+
+-   Fix race condition in useService: ignore stale responses when deps change #12 (@zakharych)
+
 ## 1.11.1
 
 -   Fix parseFHIRDateTime to work with timezone-offset ISO format #10 (@ruscoder)
