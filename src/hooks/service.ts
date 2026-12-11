@@ -53,10 +53,19 @@ export function useService<S = any, F = any>(
     }, [...deps, load]);
 
     useEffect(() => {
+        let cancelled = false;
+
         (async () => {
             setRemoteData(loading);
-            setRemoteData(await load());
+            const response = await load();
+            if (!cancelled) {
+                setRemoteData(response);
+            }
         })();
+
+        return () => {
+            cancelled = true;
+        };
     }, [...deps, reloadsCount, load]);
 
     const set = useCallback((dataOrFn: S | ((data: S) => S)) => {
